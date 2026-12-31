@@ -10,8 +10,10 @@ import {
   Sparkles,
   Layers,
   Minimize2,
+  Activity,
 } from 'lucide-react';
 import GeneratorViewport from './components/GeneratorViewport.jsx';
+import SimpleGraphDrawer from './components/SimpleGraphDrawer.jsx';
 import { SIMPLE_UI, SIMPLE_PARTS, WORKFLOW_STEPS } from './data/simpleContent.js';
 
 export default function App() {
@@ -31,8 +33,16 @@ export default function App() {
   const [activeStep, setActiveStep] = useState(null);
   const [autoFlow, setAutoFlow] = useState(false);
   const [cameraRequest, setCameraRequest] = useState(null);
+  const [showGraph, setShowGraph] = useState(false);
+  const [angleRad, setAngleRad] = useState(0.5);
 
   const angleRef = useRef(0.5);
+  const handleAngleUpdate = useCallback(
+    (theta) => {
+      if (showGraph) setAngleRad(theta);
+    },
+    [showGraph]
+  );
   const ui = SIMPLE_UI[lang] || SIMPLE_UI.te;
   const isExploded = viewMode === 'exploded';
 
@@ -164,6 +174,16 @@ export default function App() {
             <span>{ui.tour}</span>
           </button>
           <button
+            className={`s-btn graph-btn ${showGraph ? 'active' : ''}`}
+            onClick={() => {
+              setAngleRad(angleRef.current);
+              setShowGraph((g) => !g);
+            }}
+          >
+            <Activity size={15} />
+            <span>{ui.graphBtn}</span>
+          </button>
+          <button
             className={`s-btn switch ${circuitClosed ? 'on' : 'off'}`}
             onClick={() => setCircuitClosed((c) => !c)}
           >
@@ -217,6 +237,7 @@ export default function App() {
           onChangeViewMode={setViewMode}
           cameraRequest={cameraRequest}
           angleRef={angleRef}
+          onAngleUpdate={handleAngleUpdate}
           minimalMode
           lang={lang}
         />
@@ -288,6 +309,16 @@ export default function App() {
               <p>{selectedText.what}</p>
             </div>
           </aside>
+        )}
+
+        {/* OPTIONAL LIVE AC WAVE GRAPH DRAWER (opens only when Graph is clicked) */}
+        {showGraph && (
+          <SimpleGraphDrawer
+            angleRad={angleRad}
+            circuitClosed={circuitClosed}
+            lang={lang}
+            onClose={() => setShowGraph(false)}
+          />
         )}
 
         {/* MOVIE-STYLE 1-LINE WORKFLOW SUBTITLE */}

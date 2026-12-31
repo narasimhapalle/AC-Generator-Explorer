@@ -1674,6 +1674,109 @@ code {
   font-weight: 800;
   box-shadow: 0 0 16px rgba(250, 204, 21, 0.35);
 }
+.s-btn.graph-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.45);
+  color: #bae6fd;
+}
+.s-btn.graph-btn.active {
+  background: var(--accent-green);
+  border-color: var(--accent-green);
+  color: #052012;
+  font-weight: 800;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.35);
+}
+
+/* Optional Floating Live AC Wave Graph Drawer */
+.graph-drawer {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  width: min(390px, calc(100vw - 36px));
+  z-index: 22;
+  padding: 13px 14px 12px;
+  border-radius: 16px;
+  background: rgba(7, 16, 36, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeSlideIn 0.2s ease;
+}
+.gd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gd-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+}
+.gd-icon {
+  color: var(--accent-green);
+}
+.gd-deg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.16);
+  color: #fef08a;
+}
+.gd-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.gd-axis {
+  fill: #94a3b8;
+  font-size: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+}
+.gd-axis.pos { fill: #4ade80; font-size: 12px; }
+.gd-axis.neg { fill: #38bdf8; font-size: 12px; }
+
+.gd-explain {
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  background: rgba(16, 32, 66, 0.85);
+  border: 1px solid var(--border-bright);
+  color: #f8fafc;
+}
+.gd-explain.pos { background: rgba(20, 83, 45, 0.42); border-color: rgba(34, 197, 94, 0.45); color: #dcfce7; }
+.gd-explain.neg { background: rgba(12, 74, 110, 0.45); border-color: rgba(56, 189, 248, 0.45); color: #e0f2fe; }
+.gd-explain.off { background: rgba(127, 29, 29, 0.38); border-color: rgba(239, 68, 68, 0.45); color: #fecaca; }
+
+.gd-legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.gd-chip {
+  text-align: center;
+  padding: 5px 6px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  transition: all 0.14s ease;
+}
+.gd-chip.pos.lit { background: rgba(34, 197, 94, 0.22); border-color: #22c55e; color: #bbf7d0; }
+.gd-chip.zero.lit { background: rgba(148, 163, 184, 0.24); border-color: #cbd5e1; color: #f8fafc; }
+.gd-chip.neg.lit { background: rgba(56, 189, 248, 0.22); border-color: #38bdf8; color: #bae6fd; }
 .s-btn.icon {
   padding: 6px 8px;
 }

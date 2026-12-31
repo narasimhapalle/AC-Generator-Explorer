@@ -24,6 +24,7 @@ export const SIMPLE_UI = {
     partsBtn: 'భాగాలు',
     splitParts: 'విడదీయి',
     attachParts: 'కలుపు',
+    graphBtn: 'గ్రాఫ్',
   },
   en: {
     title: 'AC Generator 3D',
@@ -47,6 +48,7 @@ export const SIMPLE_UI = {
     partsBtn: 'Parts',
     splitParts: 'Split Parts',
     attachParts: 'Attach',
+    graphBtn: 'Graph',
   },
 };
 
