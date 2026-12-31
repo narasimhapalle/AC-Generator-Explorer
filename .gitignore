@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+*.blend1
+.DS_Store
+Thumbs.db
+*.log
+
+.vercel
+.env*
